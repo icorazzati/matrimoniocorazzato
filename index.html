@@ -3,42 +3,100 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Matrimonio Corazzato. Il nostro sito sarà presto online.">
+    <meta name="description" content="Ci stiamo corazzando. Tornate tra poco! Il sito del matrimonio di Daniel e Claudia, con Paolo e Mosto.">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#152c2b">
-    <title>Matrimonio Corazzato — Presto online</title>
+    <meta name="theme-color" content="#f9e9b9">
+    <title>Ci stiamo corazzando! — Matrimonio Corazzato</title>
+    <link rel="preload" href="assets/anton.ttf" as="font" type="font/ttf" crossorigin>
     <style>
-      :root { color-scheme: dark; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #152c2b; color: #f7f8f6; }
+      @font-face { font-family: "Anton"; src: url("assets/anton.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
+      :root { color-scheme: light; --paper: #f9e9b9; --blue: #24469c; --ink: #17285c; --gold: #e9b94e; }
       * { box-sizing: border-box; }
-      body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; }
-      header, footer { padding: 1.75rem clamp(1.5rem, 5vw, 5rem); }
-      header { display: flex; align-items: center; gap: .85rem; }
-      .monogram { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #8eaaa5; border-radius: 50%; font-family: Georgia, serif; font-size: 1rem; }
-      .brand { font-size: .875rem; letter-spacing: .12em; text-transform: uppercase; }
-      main { flex: 1; display: grid; place-items: center; padding: 4rem 1.5rem 5rem; text-align: center; }
-      .content { width: min(100%, 55rem); }
-      .eyebrow { margin: 0 0 2rem; color: #c2d3cb; font-size: .875rem; letter-spacing: .2em; text-transform: uppercase; }
-      h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.75rem, 9vw, 6.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -.035em; }
-      h1 span { display: block; }
-      .line { width: 3rem; height: 1px; margin: 2rem auto; background: #a4bcae; }
-      .message { margin: 0 auto; max-width: 28rem; color: #d3ded8; font-size: 1.125rem; line-height: 1.65; }
-      footer { border-top: 1px solid #3c5350; color: #bdcec7; text-align: center; font-size: .875rem; overflow-wrap: anywhere; }
-      @media (max-width: 380px) { .brand { font-size: .8rem; letter-spacing: .07em; } }
+      html { background: var(--paper); }
+      body { margin: 0; color: var(--ink); font-family: "Arial", "Helvetica Neue", sans-serif; }
+      .home {
+        position: relative; isolation: isolate; overflow: hidden;
+        min-height: 100svh; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; padding: 3rem 1rem 2.5rem;
+        background-image: radial-gradient(#c9ab622b 1px, transparent 1px);
+        background-size: 12px 12px;
+      }
+      .home::before {
+        content: ""; position: absolute; z-index: -1; width: min(78vw, 58rem); aspect-ratio: 1;
+        top: 44%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%;
+        background: #fff7dc; box-shadow: 0 0 0 1.5rem #fff7dc55;
+      }
+      h1 { margin: 0; position: relative; z-index: 1; text-align: center; text-transform: uppercase; }
+      .intro { display: block; margin-bottom: .35rem; font-size: clamp(1.65rem, 3.6vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: .04em; }
+      .headline {
+        display: block; color: var(--blue); font-family: "Anton", Impact, "Arial Narrow", sans-serif;
+        font-size: clamp(3rem, 15.2vw, 12rem); font-weight: 400; letter-spacing: -.025em; line-height: 1;
+        text-shadow: 0 5px 0 var(--gold);
+      }
+      .party {
+        position: relative; z-index: 2; flex: none; width: min(100%, 56rem);
+        height: min(49vw, 27.5rem); margin: -1.5rem 0 0;
+      }
+      .party::before {
+        content: ""; position: absolute; left: 13%; right: 9%; bottom: -1%; height: 7%;
+        border-radius: 50%; background: #c4a24e35; filter: blur(7px);
+      }
+      .character { position: absolute; display: block; height: auto; user-select: none; -webkit-user-drag: none; }
+      .human { width: 52%; bottom: 0; z-index: 1; }
+      .daniel { left: 11%; }
+      .claudia { left: 35%; }
+      .cat { width: 30%; bottom: -1.5%; z-index: 2; }
+      .paolo { left: 5%; }
+      .mosto { right: 3%; }
+      .return { position: relative; z-index: 3; margin: 1.35rem 0 0; text-align: center; font-size: clamp(1.15rem, 2.3vw, 1.65rem); font-weight: 800; letter-spacing: -.025em; }
+      .loading { display: flex; justify-content: center; gap: .45rem; margin-top: 1rem; }
+      .loading i { display: block; width: .45rem; height: .45rem; background: var(--blue); }
+      .loading i:nth-child(2) { opacity: .6; }
+      .loading i:nth-child(3) { opacity: .3; }
+      .spark { position: absolute; z-index: -1; width: clamp(1rem, 2.2vw, 1.75rem); height: auto; fill: var(--gold); }
+      .spark-one { top: 19%; left: 8%; transform: rotate(12deg); }
+      .spark-two { right: 8%; top: 51%; fill: var(--blue); transform: rotate(-12deg); }
+      .spark-three { bottom: 18%; left: 13%; width: 1rem; }
+      @media (max-width: 600px) {
+        .home { padding: 4.5rem .75rem 3.5rem; }
+        .home::before { width: 125vw; top: 48%; box-shadow: 0 0 0 1rem #fff7dc55; }
+        .intro { font-size: 1.65rem; margin-bottom: .65rem; }
+        .headline { font-size: 18.3vw; text-shadow: 0 3px 0 var(--gold); }
+        .party { width: calc(100% + 1.5rem); height: 74vw; margin-top: -.35rem; }
+        .human { width: 74%; bottom: 0; }
+        .daniel { left: -1%; }
+        .claudia { left: 27%; }
+        .cat { width: 42%; bottom: -4%; }
+        .paolo { left: -2%; }
+        .mosto { right: -3%; }
+        .return { margin-top: 1.75rem; font-size: 1.35rem; }
+        .spark-one { top: 14%; left: 12%; }
+        .spark-two { top: auto; bottom: 15%; right: 12%; }
+        .spark-three { display: none; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .character { animation: arrive .7s both cubic-bezier(.2,.8,.25,1); }
+        .claudia { animation-delay: .08s; }
+        .paolo { animation-delay: .16s; }
+        .mosto { animation-delay: .24s; }
+        @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <span class="monogram" aria-hidden="true">MC</span>
-      <span class="brand">Matrimonio Corazzato</span>
-    </header>
-    <main>
-      <div class="content">
-        <p class="eyebrow">Presto online</p>
-        <h1>Matrimonio <span>Corazzato</span></h1>
-        <div class="line" aria-hidden="true"></div>
-        <p class="message">Stiamo preparando il nostro sito.<br>A presto.</p>
+    <main class="home">
+      <svg class="spark spark-one" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 0h6v6h3v3h6v6h-6v3h-3v6H9v-6H6v-3H0V9h6V6h3z"/></svg>
+      <svg class="spark spark-two" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 0h6v6h3v3h6v6h-6v3h-3v6H9v-6H6v-3H0V9h6V6h3z"/></svg>
+      <svg class="spark spark-three" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 0h6v6h3v3h6v6h-6v3h-3v6H9v-6H6v-3H0V9h6V6h3z"/></svg>
+      <h1><span class="intro">Ci stiamo</span><span class="headline">corazzando</span></h1>
+      <div class="party" role="group" aria-label="La squadra al completo: Daniel, Claudia e i gatti Paolo e Mosto">
+        <img class="character human daniel" src="assets/daniel.png" width="1254" height="1254" alt="Daniel, sorridente nella sua armatura blu e oro" fetchpriority="high" draggable="false">
+        <img class="character human claudia" src="assets/claudia.png" width="1254" height="1254" alt="Claudia, con occhiali e armatura blu e oro" fetchpriority="high" draggable="false">
+        <img class="character cat paolo" src="assets/paolo.png" width="1254" height="1254" alt="Paolo, il gatto scuro con un occhio solo, in armatura" draggable="false">
+        <img class="character cat mosto" src="assets/mosto.png" width="1254" height="1254" alt="Mosto, il gatto chiaro dagli occhi azzurri, in armatura" draggable="false">
       </div>
+      <p class="return">Tornate tra poco.</p>
+      <div class="loading" aria-hidden="true"><i></i><i></i><i></i></div>
     </main>
-    <footer>matrimoniocorazzato.com</footer>
   </body>
 </html>

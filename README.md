@@ -4,13 +4,15 @@ Sito di **matrimoniocorazzato.com**, gestito nel repository [icorazzati/matrimon
 
 ## Struttura
 
-- `index.html`: pagina iniziale provvisoria, responsive e senza dipendenze esterne.
+- `index.html`: home provvisoria “Ci stiamo corazzando. Tornate tra poco.”, responsive e senza dipendenze esterne.
+- `assets/`: personaggi originali forniti dagli sposi: Daniel, Claudia, Paolo e Mosto.
+- Il carattere Anton è ospitato localmente; licenza SIL Open Font License in `assets/OFL-Anton.txt`.
 - `.nojekyll`: pubblicazione dei file statici senza elaborazione Jekyll.
 - `CNAME`, quando configurato: dominio personalizzato di GitHub Pages.
 
 ## Pubblicazione
 
-GitHub Pages deve pubblicare dal branch `main`, cartella `/ (root)`. Gli aggiornamenti a questo branch vengono pubblicati automaticamente. Il repository contiene soltanto file destinati a essere pubblici; credenziali e dati riservati non vanno aggiunti.
+GitHub Pages pubblica dal branch `main`, cartella `/ (root)`. Gli aggiornamenti a questo branch vengono pubblicati automaticamente. Il repository contiene soltanto file destinati a essere pubblici; credenziali e dati riservati non vanno aggiunti.
 
 Il dominio da configurare nelle impostazioni Pages è `matrimoniocorazzato.com`. Su Namecheap, i record A per `@` devono puntare a `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`; il CNAME per `www` a `icorazzati.github.io`. Aggiungere prima il dominio in GitHub Pages, poi aggiornare i DNS. Conservare i record relativi alla posta elettronica.
 
