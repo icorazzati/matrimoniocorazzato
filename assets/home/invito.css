@@ -1,0 +1,684 @@
+@font-face {
+  font-family: Anton;
+  src: url("../anton.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url("caveat-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #fffcf3;
+  --cream: #fff6d8;
+  --lavender: #734f96;
+  --ink: #333;
+  --mast-height: clamp(4.25rem, 5.3vw, 5.25rem);
+  --details-height: clamp(13.75rem, 17.8vw, 17rem);
+}
+* { box-sizing: border-box }
+body, h1, h2, p { margin: 0 }
+body {
+  font: 1.125rem/1.5 "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #ffe295; color: #37254e }
+a { color: inherit; text-decoration: none }
+a:focus-visible { outline: 3px solid #ca681c; outline-offset: 5px }
+a, .brand { display: inline-flex; align-items: center }
+svg, img { display: block }
+a svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.brand {
+  color: var(--lavender);
+  font: 400 1em/1.12 Anton, Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+}
+.mast {
+  min-height: var(--mast-height);
+  width: min(88%, 78rem);
+  margin-inline: auto;
+  padding: .5rem 0;
+  display: flex;
+  align-items: center;
+}
+.brand { font-size: 1.25rem; letter-spacing: .035em; gap: .65rem }
+.brand svg { width: 1.72rem; flex: none }
+
+/* La Corte di San Rocco */
+.scene {
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  overflow: hidden;
+  height: clamp(36.5vw, 100svh - var(--mast-height) - var(--details-height), 51vw);
+  min-height: 23rem;
+  background: #ffedcd;
+}
+.panorama, .title {
+  --sky: clamp(0cqh, 100cqh - 36.5cqw, 15cqh);
+}
+.panorama {
+  --art: url("corte-pc.webp");
+  --patch: url("corazzati/prato-pc.webp");
+  --ratio: calc(2061 / 763);
+  --height: calc(100cqh - var(--sky));
+  --width: max(100cqw, var(--height) * var(--ratio));
+  position: absolute;
+  inset: 0;
+}
+.panorama img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: var(--height);
+  object-fit: cover;
+  object-position: center top;
+}
+/* Extend only the top strip of sky to make space for the heading. */
+.panorama::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(2 * var(--sky));
+  background: var(--art) center top / var(--width) calc(2 * var(--width) / var(--ratio)) no-repeat;
+}
+.title {
+  position: absolute;
+  top: calc(9.8cqh + .4 * var(--sky));
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  white-space: nowrap;
+  font: 600 calc(11cqh + .5 * var(--sky))/1.04 Caveat, cursive;
+  color: #4a345d;
+}
+
+/* Solo l'area dietro ai personaggi cambia, il resto del prato rimane intatto. */
+.corazzati .panorama { isolation: isolate }
+.corazzati .panorama::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: var(--sky);
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--width);
+  height: calc(var(--width) / var(--ratio));
+  background: var(--patch) center / 100% 100% no-repeat;
+  clip-path: polygon(
+    48% 18%, 54% 18%, 55% 35%, 57% 39%, 58% 51%, 56% 64%,
+    56% 77%, 59% 74%, 61% 83%, 63% 88%, 63% 97%, 52% 98%,
+    34% 98%, 28% 94%, 29% 90%, 37% 81%, 42% 63%, 38% 52%,
+    39% 46%, 44% 31%, 46% 24%, 48% 24%
+  );
+}
+.scene:not(.corazzati) .armature { display: none }
+.armature {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 72cqh;
+  aspect-ratio: 1.55;
+  pointer-events: none;
+  user-select: none;
+}
+.armature::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 -3.4%;
+  height: 10%;
+  background:
+    radial-gradient(ellipse 10% 27% at 17% 69%, #391f14c9, transparent),
+    radial-gradient(ellipse 10% 27% at 83% 69%, #391f14c9, transparent),
+    radial-gradient(ellipse 17% 23% at 35% 48%, #391f14cf, transparent),
+    radial-gradient(ellipse 17% 23% at 65% 48%, #391f14cf, transparent),
+    radial-gradient(ellipse 46% 42% at 50% 46%, #39211889 20%, #482b1b66 70%, transparent);
+  mix-blend-mode: multiply;
+}
+.armature img {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 .3cqh .2cqh #4a2d1f54);
+}
+.armature .claudia { --x: 35.5%; height: 95% }
+.armature .daniel { --x: 65% }
+.armature .gatto { height: 36%; bottom: -1.7% }
+.armature .mostino { --x: 17% }
+.armature .paolo { --x: 83% }
+
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  .corazzati .panorama::before {
+    clip-path: polygon(
+      46% 24%, 54% 23%, 59% 26%, 59% 36%, 67% 40%, 69% 52%,
+      67% 62%, 64% 66%, 64% 84%, 68% 77%, 73% 76%, 77% 81%,
+      81% 86%, 82% 94%, 77% 96%, 60% 96%, 21% 96%, 6% 93%,
+      5% 86%, 19% 81%, 26% 71%, 32% 64%, 25% 60%, 20% 51%,
+      29% 43%, 37% 33%, 42% 28%, 46% 28%
+    );
+  }
+  /* Leave the double gate and the well visible to the right of the group. */
+  .armature { left: 47%; height: 62cqw }
+  .armature .gatto { height: 32% }
+  .armature .mostino { --x: 20% }
+  .armature .paolo { --x: 80% }
+}
+
+/* Date, time and map link. */
+.details {
+  --line: #fff6d89c;
+  min-height: clamp(var(--details-height), 100svh - var(--mast-height) - 51vw, 20rem);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  row-gap: clamp(.85rem, 1.15vw, 1.2rem);
+  background:
+    radial-gradient(ellipse at 70% 41%, #fffae8c2, transparent 80%),
+    radial-gradient(#c9ab622b 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(117deg, #fff7da, #fae9b9);
+  padding-block: clamp(1.1rem, 1.7vw, 2rem);
+}
+.ticket-note {
+  max-width: 92%;
+  text-align: center;
+  color: #4a345d;
+  font: 600 clamp(1.55rem, 2.25vw, 2.2rem)/1.08 Caveat, cursive;
+}
+.ticket-note span { display: inline-block }
+.ticket {
+  position: relative;
+  width: min(91%, 65rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: var(--cream);
+  padding: 1px;
+  border-radius: .55em;
+  filter: drop-shadow(0 .23em 0 #54376f) drop-shadow(0 .25em .46em #4b315623);
+  font-size: min(1.72vw, 1.22rem);
+}
+/* Cut through the ticket so the paper pattern continues inside each notch. */
+.ticket::before {
+  --cut: transparent calc(.67em - 1px), #000 .67em;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lavender);
+  border: 1px solid #634381;
+  mask:
+    radial-gradient(circle at top, var(--cut)) top / 100% 51% no-repeat,
+    radial-gradient(circle at bottom, var(--cut)) bottom / 100% 51% no-repeat;
+  pointer-events: none;
+}
+.when, .where {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1.05em;
+  padding: 1.1em .45em;
+  border-radius: inherit;
+}
+.when {
+  grid-template-areas: "day week hour" "day month hour";
+}
+.weekday { grid-area: week; align-self: end }
+.day { grid-area: day }
+.month { grid-area: month; align-self: start }
+.label {
+  font: 700 max(.71em, .73rem)/1.25 "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.display {
+  font: 400 1.62em/1.16 Anton, Impact, "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+}
+.day {
+  font-size: 4.95em;
+  line-height: 1;
+  text-shadow: .035em .035em #503368;
+  letter-spacing: -.025em;
+}
+.hour {
+  grid-area: hour;
+  display: grid;
+  justify-items: center;
+  gap: .22em;
+  padding: .18em 0 .18em 1.12em;
+  border-left: 1px solid #fff6d859;
+}
+.hour .display { font-size: 2.2em; line-height: 1.1 }
+.month, .where h2 { margin-top: .13em }
+.where {
+  grid-template-areas: "stamp town" "stamp venue" "stamp map";
+}
+.where::before {
+  content: "";
+  position: absolute;
+  inset: .85em auto .85em 0;
+  width: 1px;
+  background: repeating-linear-gradient(var(--line) 0 .35em, transparent .35em .62em);
+}
+.town { grid-area: town }
+.where h2 { grid-area: venue }
+.where .action { grid-area: map }
+.stamp {
+  grid-area: stamp;
+  display: block;
+  width: 5.14em;
+  aspect-ratio: 1.05;
+  transform: rotate(-6deg);
+  filter: drop-shadow(.06em .12em .12em #3d254336);
+}
+.stamp::before {
+  content: "";
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: .35em solid var(--cream);
+  background: var(--courtyard, url("francobollo.webp")) 3% 82% / 314% auto no-repeat;
+  mask:
+    radial-gradient(circle at center, transparent .112em, #000 .123em) center / .41em .41em space,
+    linear-gradient(#000 0 0) center / calc(100% - .38em) calc(100% - .38em) no-repeat;
+}
+.ticket .action {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: .4em;
+  font-size: max(.8em, .84rem);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+  margin-top: .45em;
+  line-height: 1.45;
+}
+.action svg { width: 1.18em; flex: none }
+.ticket a:is(:hover, :focus-visible) .action { text-decoration-thickness: 2px }
+
+.project {
+  width: min(86%, 63rem);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 6vw, 6rem);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.project h2, .tips h2 {
+  color: var(--lavender);
+  font-size: clamp(2.5rem, 4.5vw, 3.75rem);
+  letter-spacing: -.015em;
+}
+.project p {
+  margin: 1.05em 0 1.35em;
+  font-size: clamp(1.125rem, 1.65vw, 1.3125rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.project strong, .tips strong { background: linear-gradient(transparent 65%, #ffe393 65% 94%, transparent 94%) }
+.project-link {
+  justify-content: center;
+  gap: .8em;
+  width: min(100%, 13em);
+  padding: .85em 1em;
+  border-radius: .65rem;
+  background: #ffcf43;
+  color: #392343;
+  font-size: clamp(1.2rem, 5.2vw, 1.375rem);
+  line-height: 1.25;
+  font-weight: 700;
+  box-shadow: 0 3px #dfa125, 0 7px 16px #ac6f0026;
+}
+.project-link .arrow { width: 1.2em; stroke-width: 2.8; flex: none }
+.project-link:is(:hover, :focus-visible) { background: #ffbf22 }
+.project-link:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px #dfa125;
+}
+.project-photo {
+  position: relative;
+  margin: 0;
+  padding: 2.8%;
+  transform: rotate(2deg);
+  background: #fffef9;
+  box-shadow: 0 2px 3px #643f1b1a, 0 12px 28px #8a531f23;
+}
+.project-photo::before {
+  content: "";
+  position: absolute;
+  left: 34%;
+  top: 0;
+  width: 32%;
+  height: clamp(1.4rem, 2.5vw, 2.1rem);
+  transform: translateY(-42%) rotate(-6deg);
+  background: repeating-linear-gradient(45deg, #f1c15bad 0 4px, #f9d784bc 4px 8px);
+}
+.project-photo img { width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; object-position: center 45% }
+
+/* The back of the invitation mirrors the punched ticket above. */
+.tips {
+  padding-block: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 3vw, 3rem);
+  text-align: center;
+  background: radial-gradient(#fff6d813 1px, transparent 1px) 0 0 / 12px 12px, var(--lavender);
+}
+.tips h2 { color: var(--cream); margin-bottom: .65em }
+.tips-note {
+  margin: .85em auto 0;
+  width: 91%;
+  color: var(--cream);
+  font: 600 clamp(1.25rem, 6.35vw, 1.8rem)/1.2 Caveat, cursive;
+}
+.tips-ticket {
+  display: grid;
+  grid-template-columns: 1fr 1.16fr 1fr;
+  margin: 0 auto;
+  padding: 0;
+  width: min(91%, 66rem);
+  list-style: none;
+  border-radius: .7rem;
+  /* Back the perforations with paper even when a column falls on a half pixel. */
+  background: linear-gradient(var(--paper) 0 0) center / 100% calc(100% - 1.5rem) no-repeat;
+  filter: drop-shadow(0 .28rem 0 #53346f) drop-shadow(0 .5rem 1rem #45275840);
+  font-size: clamp(1.0625rem, 1.42vw, 1.16rem);
+  line-height: 1.48;
+}
+.tips-ticket li {
+  --cut: transparent .65rem, black .71rem;
+  --start: 0%;
+  --end: 100%;
+  --seam: repeating-linear-gradient(0deg, #734f9663 0 6px, transparent 6px 11px);
+  position: relative;
+  padding: 1.9rem clamp(1.25rem, 2.2vw, 2rem) 2.25rem;
+  background: var(--paper);
+  mask-image:
+    radial-gradient(circle at var(--start) top, var(--cut)),
+    radial-gradient(circle at var(--start) bottom, var(--cut)),
+    radial-gradient(circle at var(--end) top, var(--cut)),
+    radial-gradient(circle at var(--end) bottom, var(--cut));
+  mask-composite: intersect;
+}
+.tips-ticket li:first-child { --start: -2rem; border-radius: .7rem 0 0 .7rem }
+.tips-ticket li:last-child { --end: calc(100% + 2rem); border-radius: 0 .7rem .7rem 0 }
+.tips-ticket li + li::after {
+  content: "";
+  position: absolute;
+  inset: 1.2rem auto 1.2rem 0;
+  width: 2px;
+  background: var(--seam);
+}
+.tips h3 {
+  --art-width: clamp(8.75rem, 14vw, 11rem);
+  margin: 0 0 .38em;
+  color: var(--lavender);
+  font: 700 clamp(1.95rem, 2.7vw, 2.35rem)/1.1 Caveat, cursive;
+}
+/* Paolo, Mostino and the shoe share a single transparent illustration strip. */
+.tips h3::before {
+  content: "";
+  display: block;
+  margin: 0 auto .32em;
+  width: var(--art-width);
+  height: calc(var(--art-width) * .92);
+  background: url("consigli.webp") left center / auto 100% no-repeat;
+}
+.outfit h3::before { width: calc(var(--art-width) * .78); background-position: 51.6% center }
+.lawn h3::before { background-position: right center }
+.tips p { text-wrap: balance }
+.tips strong, .parking a { white-space: nowrap }
+.tips p + p { margin-top: .6em }
+.parking a {
+  display: inline;
+  color: var(--lavender);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.parking a:hover { text-decoration-thickness: 2px }
+@media (max-width: 860px) {
+  .tips { padding-block: 2.25rem 1.5rem }
+  .tips-ticket {
+    width: min(91%, 29rem);
+    grid-template-columns: 1fr;
+    background-size: calc(100% - 1.5rem) 100%;
+    font-size: clamp(1.025rem, 4.4vw, 1.125rem);
+  }
+  .tips-ticket li {
+    --seam: repeating-linear-gradient(90deg, #734f9663 0 6px, transparent 6px 11px);
+    padding: .95rem clamp(1.1rem, 5vw, 2rem) 1.25rem;
+    mask-image:
+      radial-gradient(circle at left var(--start), var(--cut)),
+      radial-gradient(circle at right var(--start), var(--cut)),
+      radial-gradient(circle at left var(--end), var(--cut)),
+      radial-gradient(circle at right var(--end), var(--cut));
+  }
+  .tips-ticket li:first-child { border-radius: .7rem .7rem 0 0 }
+  .tips-ticket li:last-child { border-radius: 0 0 .7rem .7rem }
+  .tips-ticket li + li::after { inset: 0 1.2rem auto; width: auto; height: 2px }
+  .tips h3 {
+    --art-width: clamp(5.25rem, 26vw, 7rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: .42em;
+    font-size: clamp(1.65rem, 7.7vw, 2.15rem);
+  }
+  .tips h3::before { margin: 0; flex: none }
+}
+
+/* La data delle nozze fa da numero di lotto. */
+.fine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(89%, 66rem);
+  margin-inline: auto;
+  padding-block: clamp(1.7rem, 3.5vw, 3rem);
+  font-size: clamp(.9rem, 1.3vw, 1.05rem);
+  line-height: 1.45;
+}
+.fine strong { color: #503568 }
+#postilla { margin-top: .25em; text-wrap: balance }
+.lotto {
+  border: 0;
+  width: min(100%, 14.5em);
+  padding: .3rem 0;
+  background: transparent;
+  color: var(--lavender);
+  cursor: pointer;
+  font: 600 clamp(1.35rem, 2.15vw, 1.75rem)/1.1 Caveat, cursive;
+}
+.lotto:not([hidden]) {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .45em;
+}
+.lotto:focus-visible { outline: 3px solid #ca681c; outline-offset: 5px }
+.lotto > span:first-child {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  min-height: 2.1em;
+  line-height: 1.05;
+  text-wrap: balance;
+  transform: rotate(-4deg);
+}
+.lotto:disabled { pointer-events: none; opacity: 1 }
+.lotto:enabled .fuga,
+.lotto:disabled > span:first-child,
+.lotto:disabled .indicazione { display: none }
+.fuga {
+  flex: 1;
+  min-width: 0;
+  height: 2.6em;
+  margin-block: -.25em;
+  object-fit: contain;
+}
+.indicazione {
+  width: 1.9em;
+  margin-top: .7em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.codice {
+  width: 7rem;
+  color: #503568;
+  font: 700 .8rem/1.1 ui-monospace, monospace;
+  letter-spacing: .24em;
+  text-indent: .24em;
+}
+.codice svg {
+  width: 100%;
+  margin-bottom: .28rem;
+  background: repeating-linear-gradient(to right,
+    currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 7px,
+    currentColor 7px 11px, transparent 11px 13px, currentColor 13px 15px, transparent 15px 18px,
+    currentColor 18px 19px, transparent 19px 21px, currentColor 21px 24px, transparent 24px 25px,
+    currentColor 25px 26px, transparent 26px 28px);
+}
+.codice use { stroke: var(--paper); stroke-width: 5px; paint-order: stroke fill }
+.lotto:is(:hover, :focus-visible) .codice { color: var(--lavender) }
+@media (max-width: 1120px) {
+  #postilla { min-height: 2.9em }
+}
+@media (max-width: 800px) {
+  .fine { flex-direction: column; gap: .6rem; text-align: center; padding-block: 1.7rem }
+  .lotto { width: min(100%, 13.6em); font-size: clamp(1.3rem, 6vw, 1.6rem) }
+  .codice { font-size: .5em; width: 9em }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #postilla > span {
+    position: relative;
+    background: linear-gradient(#ffe393 0 0) left 92% / 0 0 no-repeat;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: saltello 380ms ease-out, evidenziatore 1.2s ease-in-out;
+  }
+  @keyframes saltello {
+    0% { top: .36em; opacity: .35 }
+    45% { top: -.13em; opacity: 1 }
+    75% { top: .05em }
+    100% { top: 0 }
+  }
+  @keyframes evidenziatore {
+    0% { background-size: 0% .36em }
+    38%, 72% { background-size: 100% .36em }
+    100% { background-size: 100% 0 }
+  }
+  .codice { transition: transform .18s ease-out }
+  .lotto:hover .codice { transform: rotate(3deg) }
+  .lotto:active .codice { transform: scale(.94) }
+  .project-link svg, .action svg, .stamp { transition: transform .18s ease-out }
+  .project-link:hover .arrow { transform: translateX(3px) }
+  .where:hover svg { transform: translate(2px, -2px) }
+  .where:hover .stamp { transform: rotate(-2deg) }
+}
+@media (min-width: 1001px) and (min-aspect-ratio: 5/3) {
+  :root {
+    --mast-height: clamp(3.75rem, 4.65vw, 5.25rem);
+    --details-height: clamp(11rem, 14.5vw, 16rem);
+  }
+  .details { padding-block: .65rem 1rem; row-gap: .6rem }
+  .ticket { font-size: min(1.4vw, 1.25rem); width: min(81%, 66rem) }
+  .when, .where { padding-block: .8em }
+}
+@media (max-width: 720px), (max-aspect-ratio: 4/5) {
+  .panorama {
+    --art: url("corte-mobile.webp");
+    --patch: url("corazzati/prato-mobile.webp");
+    --ratio: 1;
+    --sky: 4cqh;
+  }
+  .title { top: 13.5%; font-size: 13.7cqh }
+}
+@media (min-width: 721px) and (max-aspect-ratio: 4/5) {
+  .scene { height: 100vw }
+  .details { min-height: max(var(--details-height), 100svh - var(--mast-height) - 100vw) }
+}
+@media (max-width: 720px) {
+  :root { --mast-height: 4.15rem; --scene-height: 106vw }
+  .mast { width: 90% }
+  .brand { font-size: clamp(.88rem, 3.85vw, 1.1rem); gap: .42rem }
+  .brand svg { width: 1.32rem }
+  .scene { height: var(--scene-height); min-height: 0 }
+  .details {
+    min-height: calc(100svh - var(--mast-height) - var(--scene-height));
+    padding-block: 1.3rem 1.55rem;
+  }
+  .ticket-note { font-size: clamp(1.45rem, 6.7vw, 1.85rem) }
+  .project {
+    width: min(89%, 27.5rem);
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-block: 2.1rem 2.25rem;
+    gap: 2.5rem;
+  }
+  .project h2, .tips h2 { font-size: clamp(2.25rem, 10.4vw, 3rem) }
+  .project p { margin-block: .85em 1.2em; text-wrap: balance }
+  .project-photo { width: 91%; justify-self: center }
+  .project-photo img { aspect-ratio: 2 }
+  .ticket {
+    font-size: min(3.75vw, 1.13rem);
+    width: min(91%, 27.5rem);
+    grid-template-columns: 1fr;
+    grid-auto-rows: 1fr;
+  }
+  .ticket::before {
+    mask:
+      radial-gradient(circle at left, var(--cut)) left / 51% 100% no-repeat,
+      radial-gradient(circle at right, var(--cut)) right / 51% 100% no-repeat;
+  }
+  .when,.where {
+    padding: 1.4em 1.32em;
+    justify-content: start;
+    column-gap: .93em;
+  }
+  .when { grid-template-columns: 5.2em 1fr auto }
+  .where { grid-template-columns: 5.2em 1fr }
+  .day { font-size: 5.14em; justify-self: center }
+  .hour { padding-left: .86em }
+  .label { font-size: max(.78em, .66rem); letter-spacing: .13em }
+  .ticket .action { font-size: max(.98em, .8rem) }
+  .where::before {
+    inset: 0 .85em auto;
+    height: 1px;
+    width: auto;
+    background: repeating-linear-gradient(90deg, var(--line) 0 .35em, transparent .35em .62em);
+  }
+}
+@media (max-width: 500px) and (max-height: 780px), (min-width: 721px) and (max-aspect-ratio: 4/5) {
+  .panorama { --sky: 2cqh }
+}
+@media (max-width: 500px) and (max-height: 780px) {
+  :root {
+    --mast-height: 3.75rem;
+    --scene-height: 100vw;
+  }
+  .details { padding-block: .9rem 1rem }
+  .when, .where { padding-block: 1.05em }
+}

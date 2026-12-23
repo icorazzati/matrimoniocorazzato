@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#fff6d8">
+  <meta name="theme-color" content="#fffcf3">
   <meta name="referrer" content="no-referrer">
   <title>La prima aula di Sitan · Daniel e Claudia</title>
   <meta name="description" content="Per il nostro matrimonio, raccogliamo assieme a voi i fondi per costruire la prima aula di Sitan, nel nord del Kenya.">
@@ -38,13 +38,13 @@
     .narrow { max-width: 67rem }
     .sunlight { background: radial-gradient(ellipse at 70% 41%, #fffae8c2, transparent 80%), radial-gradient(#c9ab622b 1px, transparent 1px), linear-gradient(117deg, #fff7da, #fae9b9); background-size: auto, 12px 12px, auto }
     .mast, .base, .frame figcaption { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
-    .mast { padding-block: 1.45rem; border-bottom: 1px solid #17285c30 }
+    .mast { width: min(88%, 78rem); margin-inline: auto; min-height: clamp(4.25rem, 5.3vw, 5.25rem); padding-block: .5rem }
     .brand, .to-iban, .back, .place { display: inline-flex; align-items: center; gap: .65rem }
-    .brand { text-transform: uppercase; font: 400 1.25rem/1.1 Anton, Impact, sans-serif; letter-spacing: .035em; color: var(--lavender) }
+    .brand { text-transform: uppercase; font: 400 1.25rem/1.12 Anton, Impact, "Arial Narrow", sans-serif; letter-spacing: .035em; color: var(--lavender) }
     .heart { width: 1.72rem; height: auto; aspect-ratio: 26/22; color: #ce4331; flex: none }
     .to-iban { color: var(--text) }
     .to-iban, .back { font-size: .94rem; font-weight: 700 }
-    .to-iban, .back { text-decoration: none }
+    .brand, .to-iban, .back { text-decoration: none }
     .to-iban:hover, .back:hover { text-decoration: underline }
     .arrow { width: 1.12rem; height: 1.12rem; fill: none; stroke: currentColor; stroke-width: 2 }
     .open { display: grid; grid-template-columns: 41fr 54fr; align-items: center; gap: 5%; padding-block: clamp(4rem, 6.5vw, 7rem) clamp(4.5rem, 7vw, 7.6rem) }
@@ -128,9 +128,6 @@
     @media (max-width: 760px) {
       :root { --space: clamp(3.4rem, 11vw, 4.8rem); --title-gap: 1.25rem }
       .wrap { width: min(87.5%, 34rem) }
-      .mast { padding-block: 1.2rem }
-      .brand { font-size: 1rem; gap: .45rem }
-      .heart { width: 1.38rem }
       .to-iban, .back { font-size: .82rem; gap: .35rem }
       .to-iban .arrow { width: .95rem }
       .open, .columns, .gift .duo { grid-template-columns: minmax(0, 1fr); gap: var(--title-gap) }
@@ -161,11 +158,24 @@
       .go-down { display: inline }
       .cartina .capital { font-size: 18px }
     }
+    @media (min-width: 1001px) and (min-aspect-ratio: 5/3) {
+      .mast { min-height: clamp(3.75rem, 4.65vw, 5.25rem) }
+    }
+    @media (max-width: 720px) {
+      .mast { width: 90%; min-height: 4.15rem; gap: .55rem }
+      .brand { font-size: clamp(.88rem, 3.85vw, 1.1rem); gap: .42rem }
+      .heart { width: 1.32rem }
+    }
+    @media (max-width: 500px) and (max-height: 780px) {
+      .mast { min-height: 3.75rem }
+    }
     @media (max-width: 395px) {
-      .brand { font-size: .92rem; max-width: 8rem }
       .to-iban { font-size: .8rem }
       .frame figcaption { font-size: .8rem }
       .place { font-size: .69rem }
+    }
+    @media (max-width: 375px) {
+      .brand { max-width: 8rem }
     }
     @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth } }
     @media print { .mast, .back { display: none } .frame { transform: none } figure, section, dl { break-inside: avoid } .gift, .gift h2 { color: var(--ink) } }
@@ -181,12 +191,12 @@
       <symbol id="freccia" viewBox="0 0 24 24"><path d="M12 3v17m-8-8 8 8 8-8"/></symbol>
     </defs>
   </svg>
+  <header class="mast">
+    <a class="brand" href="/" aria-label="Matrimonio Corazzato – Torna alla home"><svg class="heart" aria-hidden="true"><use href="#cuore"/></svg>Matrimonio Corazzato</a>
+    <a class="to-iban" href="#contribuire">Dona anche tu <svg class="arrow" aria-hidden="true"><use href="#freccia"/></svg></a>
+  </header>
   <main>
     <div class="sunlight">
-      <header class="mast wrap">
-        <span class="brand"><svg class="heart" aria-hidden="true"><use href="#cuore"/></svg>Matrimonio Corazzato</span>
-        <a class="to-iban" href="#contribuire">Dona anche tu <svg class="arrow" aria-hidden="true"><use href="#freccia"/></svg></a>
-      </header>
       <section class="open wrap" aria-labelledby="titolo">
         <div>
           <h1 id="titolo">La prima aula<br>di Sitan</h1>
@@ -308,7 +318,7 @@
                 0 0 0 0 0
                 0 0 0 0 0
                 0 0 0 0 0
-                -1.25 -3.75 -0.5 3.5 0"/>
+                -2.5 -7.5 -1 6 0"/>
               <feFlood flood-color="currentColor"/>
               <feComposite in2="tratto" operator="in"/>
             </filter>
