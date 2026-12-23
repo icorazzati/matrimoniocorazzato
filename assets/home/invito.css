@@ -485,7 +485,7 @@ a svg {
   .tips h3::before { margin: 0; flex: none }
 }
 
-/* La data delle nozze fa da numero di lotto. */
+/* Le battute di Paolo e Mosto */
 .fine {
   display: flex;
   align-items: center;
@@ -499,24 +499,24 @@ a svg {
 }
 .fine strong { color: #503568 }
 #postilla { margin-top: .25em; text-wrap: balance }
-.lotto {
+.sorpresa {
   border: 0;
-  width: min(100%, 14.5em);
+  width: min(100%, 15.8em);
   padding: .3rem 0;
   background: transparent;
   color: var(--lavender);
   cursor: pointer;
   font: 600 clamp(1.35rem, 2.15vw, 1.75rem)/1.1 Caveat, cursive;
 }
-.lotto:not([hidden]) {
+.sorpresa:not([hidden]) {
   display: flex;
   flex: none;
   align-items: center;
   justify-content: flex-end;
-  gap: .45em;
+  gap: .35em;
 }
-.lotto:focus-visible { outline: 3px solid #ca681c; outline-offset: 5px }
-.lotto > span:first-child {
+.sorpresa:focus-visible { outline: 3px solid #ca681c; outline-offset: 5px }
+.sorpresa > span:first-child {
   flex: 1;
   display: grid;
   align-content: center;
@@ -525,15 +525,16 @@ a svg {
   text-wrap: balance;
   transform: rotate(-4deg);
 }
-.lotto:disabled { pointer-events: none; opacity: 1 }
-.lotto:enabled .fuga,
-.lotto:disabled > span:first-child,
-.lotto:disabled .indicazione { display: none }
+.sorpresa:disabled { pointer-events: none; opacity: 1 }
+.sorpresa:enabled .fuga,
+.sorpresa:disabled > span:first-child,
+.sorpresa:disabled .indicazione { display: none }
 .fuga {
   flex: 1;
   min-width: 0;
-  height: 2.6em;
-  margin-block: -.25em;
+  height: 2.8em;
+  align-self: flex-end;
+  margin-bottom: .28em;
   object-fit: contain;
 }
 .indicazione {
@@ -545,31 +546,22 @@ a svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.codice {
-  width: 7rem;
-  color: #503568;
-  font: 700 .8rem/1.1 ui-monospace, monospace;
-  letter-spacing: .24em;
-  text-indent: .24em;
+/* Le due metà dell'illustrazione mostrano la tastiera prima e dopo la fuga. */
+.computer {
+  flex: 0 0 42%;
+  aspect-ratio: 3 / 2;
+  background: url("gatti-tastiera-dritta.webp") left center / 200% 100% no-repeat;
 }
-.codice svg {
-  width: 100%;
-  margin-bottom: .28rem;
-  background: repeating-linear-gradient(to right,
-    currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 7px,
-    currentColor 7px 11px, transparent 11px 13px, currentColor 13px 15px, transparent 15px 18px,
-    currentColor 18px 19px, transparent 19px 21px, currentColor 21px 24px, transparent 24px 25px,
-    currentColor 25px 26px, transparent 26px 28px);
+.sorpresa:disabled .computer {
+  background-position: right center;
+  transform: translateX(3%);
 }
-.codice use { stroke: var(--paper); stroke-width: 5px; paint-order: stroke fill }
-.lotto:is(:hover, :focus-visible) .codice { color: var(--lavender) }
 @media (max-width: 1120px) {
   #postilla { min-height: 2.9em }
 }
 @media (max-width: 800px) {
   .fine { flex-direction: column; gap: .6rem; text-align: center; padding-block: 1.7rem }
-  .lotto { width: min(100%, 13.6em); font-size: clamp(1.3rem, 6vw, 1.6rem) }
-  .codice { font-size: .5em; width: 9em }
+  .sorpresa { width: min(100%, 15em); font-size: clamp(1.3rem, 6vw, 1.6rem) }
 }
 @media (prefers-reduced-motion: no-preference) {
   #postilla > span {
@@ -590,9 +582,9 @@ a svg {
     38%, 72% { background-size: 100% .36em }
     100% { background-size: 100% 0 }
   }
-  .codice { transition: transform .18s ease-out }
-  .lotto:hover .codice { transform: rotate(3deg) }
-  .lotto:active .codice { transform: scale(.94) }
+  .sorpresa:enabled .computer { transition: transform .15s ease-out }
+  .sorpresa:enabled:hover .computer { transform: translateY(-.1em) }
+  .sorpresa:enabled:active .computer { transform: translateY(.06em) }
   .project-link svg, .action svg, .stamp { transition: transform .18s ease-out }
   .project-link:hover .arrow { transform: translateX(3px) }
   .where:hover svg { transform: translate(2px, -2px) }

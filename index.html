@@ -13,12 +13,12 @@
   <link rel="preload" href="assets/home/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" media="(max-width: 720px), (max-aspect-ratio: 4/5)" href="assets/home/corazzati/prato-mobile.webp">
   <link rel="preload" as="image" media="(width > 720px) and (aspect-ratio > 4/5)" href="assets/home/corazzati/prato-pc.webp">
-  <link rel="stylesheet" href="assets/home/invito.css?v=28">
+  <link rel="stylesheet" href="assets/home/invito.css?v=31">
 </head>
 <body>
   <header class="mast">
     <div class="brand">
-      <svg id="cuore-invito" viewBox="0 0 26 22" aria-hidden="true">
+      <svg viewBox="0 0 26 22" aria-hidden="true">
         <path fill="#ce4331" d="M4 0h6v2h2v2h2V2h2V0h6v2h2v2h2v6h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v-2h-2v-2H8v-2H6v-2H4v-2H2v-2H0V4h2V2h2z"/>
         <path fill="#fff5da" stroke="none" d="M4 4h4v2H6v2H4z"/>
       </svg>
@@ -103,24 +103,19 @@
       <p><strong>© 2027 i Corazzati. Tutti i diritti riservati.</strong></p>
       <p id="postilla" aria-live="polite" aria-atomic="true">Tranne quello di ballare male. Quello è di tutti.</p>
     </div>
-    <button class="lotto" type="button" aria-controls="postilla" hidden>
+    <button class="sorpresa" type="button" aria-controls="postilla" hidden>
       <span>Non premere qui</span>
       <svg class="indicazione" viewBox="0 0 55 27" aria-hidden="true">
         <path d="M2 5c10 17 34 21 49 6m-13-1 14 0-5 13"/>
       </svg>
       <img class="fuga" src="assets/home/paolo-e-mostino-in-fuga.webp" alt="Paolo e Mostino scappano" width="864" height="288" fetchpriority="low">
-      <span class="codice" aria-hidden="true">
-        <svg viewBox="0 0 112 36">
-          <use href="#cuore-invito" x="43" y="7" width="26" height="22"/>
-        </svg>
-        26 06 2027
-      </span>
+      <span class="computer" aria-hidden="true"></span>
     </button>
   </footer>
   <script>
     {
-      const lotto = document.querySelector('.lotto');
-      const invito = lotto.querySelector('span');
+      const sorpresa = document.querySelector('.sorpresa');
+      const invito = sorpresa.querySelector('span');
       const postilla = document.getElementById('postilla');
       const messaggi = [
         [postilla.textContent, invito.textContent],
@@ -130,15 +125,15 @@
         ['Paolo, Mostino, giù dalla tastieraaaaa!']
       ];
       let indice = 0;
-      lotto.disabled = false;
-      lotto.hidden = false;
-      lotto.addEventListener('click', () => {
+      sorpresa.disabled = false;
+      sorpresa.hidden = false;
+      sorpresa.addEventListener('click', () => {
         const [frase, suggerimento] = messaggi[++indice];
         const battuta = document.createElement('span');
         battuta.textContent = frase;
         postilla.replaceChildren(battuta);
         if (suggerimento) invito.textContent = suggerimento;
-        else lotto.disabled = true;
+        else sorpresa.disabled = true;
       });
     }
   </script>
