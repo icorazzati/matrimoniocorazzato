@@ -78,7 +78,7 @@ a svg {
   position: absolute;
   inset: 0;
 }
-.panorama img {
+.panorama picture img {
   position: absolute;
   bottom: 0;
   width: 100%;
@@ -104,10 +104,9 @@ a svg {
   color: #4a345d;
 }
 
-/* Solo l'area dietro ai personaggi cambia, il resto del prato rimane intatto. */
+/* Il prato e Ringo seguono le coordinate dell'illustrazione anche quando viene ritagliata. */
 .corazzati .panorama { isolation: isolate }
-.corazzati .panorama::before {
-  content: "";
+.corazzati .panorama::before, .portone {
   position: absolute;
   z-index: 1;
   top: var(--sky);
@@ -115,6 +114,10 @@ a svg {
   transform: translateX(-50%);
   width: var(--width);
   height: calc(var(--width) / var(--ratio));
+  pointer-events: none;
+}
+.corazzati .panorama::before {
+  content: "";
   background: var(--patch) center / 100% 100% no-repeat;
   clip-path: polygon(
     48% 18%, 54% 18%, 55% 35%, 57% 39%, 58% 51%, 56% 64%,
@@ -123,7 +126,17 @@ a svg {
     39% 46%, 44% 31%, 46% 24%, 48% 24%
   );
 }
-.scene:not(.corazzati) .armature { display: none }
+.scene:not(.corazzati) .armature, .scene:not(.corazzati) .portone { display: none }
+.ringo {
+  position: absolute;
+  left: 86%;
+  bottom: 15.4%;
+  transform: translateX(-46%);
+  width: 6.7%;
+  height: auto;
+  background: radial-gradient(ellipse 32% 5% at 48% 95%, #341b14e0, transparent);
+  filter: brightness(1.09) drop-shadow(0 .2cqh .12cqh #3d2319a6);
+}
 .armature {
   position: absolute;
   bottom: 5%;
@@ -154,7 +167,7 @@ a svg {
   bottom: 0;
   height: 100%;
   width: auto;
-  filter: drop-shadow(0 .3cqh .2cqh #4a2d1f54);
+  filter: url("#divise-lavanda") drop-shadow(0 .3cqh .2cqh #4a2d1f54);
 }
 .armature .claudia { --x: 35.5%; height: 95% }
 .armature .daniel { --x: 65% }
@@ -173,6 +186,12 @@ a svg {
     );
   }
   /* Leave the double gate and the well visible to the right of the group. */
+  .ringo {
+    left: 90.4%;
+    bottom: 26%;
+    width: 14.6%;
+    filter: brightness(1.17) drop-shadow(0 .2cqw .22cqw #291323);
+  }
   .armature { left: 47%; height: 62cqw }
   .armature .gatto { height: 32% }
   .armature .mostino { --x: 20% }

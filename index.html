@@ -13,7 +13,7 @@
   <link rel="preload" href="assets/home/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" media="(max-width: 720px), (max-aspect-ratio: 4/5)" href="assets/home/corazzati/prato-mobile.webp">
   <link rel="preload" as="image" media="(width > 720px) and (aspect-ratio > 4/5)" href="assets/home/corazzati/prato-pc.webp">
-  <link rel="stylesheet" href="assets/home/invito.css?v=31">
+  <link rel="stylesheet" href="assets/home/invito.css?v=33">
 </head>
 <body>
   <header class="mast">
@@ -28,11 +28,28 @@
 
   <main>
     <section class="scene corazzati" aria-labelledby="sposi">
-      <picture class="panorama" aria-hidden="true">
-        <source media="(max-width: 720px), (max-aspect-ratio: 4/5)" srcset="assets/home/corte-mobile.webp" width="1254" height="1254">
-        <img src="assets/home/corte-pc.webp" alt="" width="2061" height="763" fetchpriority="high">
-      </picture>
-      <div class="armature" role="img" aria-label="Claudia e Daniel con Mostino e Paolo, tutti e quattro in armatura nel cortile della Corte di San Rocco">
+      <div class="panorama" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px), (max-aspect-ratio: 4/5)" srcset="assets/home/corte-mobile.webp" width="1254" height="1254">
+          <img src="assets/home/corte-pc.webp" alt="" width="2061" height="763" fetchpriority="high">
+        </picture>
+        <div class="portone">
+          <img class="ringo" src="assets/home/corazzati/ringo.webp" alt="" width="439" height="480">
+        </div>
+      </div>
+      <div class="armature" role="img" aria-label="Claudia e Daniel con Mostino e Paolo, tutti e quattro in armatura nel cortile della Corte di San Rocco. Dal portone a destra sbuca Ringo con un elmetto dal pennacchio viola.">
+        <svg width="0" height="0" aria-hidden="true" focusable="false">
+          <filter id="divise-lavanda" color-interpolation-filters="sRGB">
+            <!-- Il blu medio #284896 diventa #734f96. L'ultima riga seleziona
+                 solo i blu saturi dei tessuti e degli stemmi, escludendo occhi e metallo. -->
+            <feColorMatrix in="SourceGraphic" values="
+               .32  0   .68  0  0
+               .645 0   .355 0  0
+               0    0  1     0  0
+              -24   0 12     0 -.2"/>
+            <feComposite operator="atop" in2="SourceGraphic"/>
+          </filter>
+        </svg>
         <img class="claudia" src="assets/home/corazzati/claudia.webp" alt="">
         <img class="daniel" src="assets/home/corazzati/daniel.webp" alt="">
         <img class="gatto mostino" src="assets/home/corazzati/mosto.webp" alt="">
